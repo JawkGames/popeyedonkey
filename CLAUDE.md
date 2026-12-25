@@ -22,3 +22,7 @@ Uygulama `ca-app-pub-7983529419004158~1917127290` · donkeygecis `/8019501214` �
 ## Kaynaklar
 - Müzik ve ses efektleri Popeye Mania'dakilerle aynı (özgün beste + SFX Kit CC0).
 - Yazı tipleri: Lilita One, Baloo 2, Rubik (OFL, `web/fonts/LICENSE.txt`).
+
+## Kapak ve simge (v0.3)
+- Kapak `web/assets/kapak.webp` (1080x2160) ve simge kaynağı `tools/simge/kaynak.png` (1024) oyunun kendi sahnesinden çekildi: `?shot` ile açınca `PD.V` (cam, hero3d, renderer, camera, scene) gelir; `cam.mode = "free"` + `cam.pose = {x, y, d, lx, ly}` sabit kamera verir. Kapaktaki POPEYE / DONKEY yazısı Lilita One ile (menü logosu renkleri) sonradan basıldı.
+- Simge: `python3 tools/simge/yap.py tools/simge/kaynak.png` (Android simgeleri, favicon, `tools/simge/simge-512.png` Play simgesi).
