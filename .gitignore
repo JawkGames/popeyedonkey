@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.so
+android/build/
+android/.gradle/
+shots/
+lab-stage.*
+lab-stage-art.*

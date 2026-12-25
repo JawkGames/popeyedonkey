@@ -1,0 +1,50 @@
+// Single-module Android app: java/…/Game.java + AndroidManifest.xml, game files from ../web, icon from res/.
+// Version, package and AdMob ids come from ../src/config.js (the only place to change them).
+plugins { id 'com.android.application' version '8.13.0' }
+def ks = System.getenv('KEYSTORE_PATH')
+def cfg = file('../src/config.js').text
+def (all, major, minor) = (cfg =~ /SURUM = "v(\d+)\.(\d+)"/)[0]
+def ad = { k -> (cfg =~ /(?m)^\s*${k}: "(ca-app-pub-[^"]+)"/)[0][1] }
+android {
+    namespace 'com.jawk.popeyedonkey'
+    compileSdk 36
+    defaultConfig {
+        applicationId((cfg =~ /PAKET = "([\w.]+)"/)[0][1]) // fixed in Play Console: never change
+        minSdk 26
+        targetSdk 36
+        versionCode major.toInteger() * 1000 + minor.toInteger()
+        versionName "$major.$minor".toString()
+        manifestPlaceholders = [admobApp: ad('app')]
+        buildConfigField 'String', 'INTERSTITIAL', "\"${ad('interstitial')}\""
+        buildConfigField 'String', 'REWARDED_INTERSTITIAL', "\"${ad('rewardedInterstitial')}\""
+        buildConfigField 'String', 'REWARDED', "\"${ad('rewarded')}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (ks) {
+            upload {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'upload'
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    sourceSets { main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['java']; res.srcDirs = ['res']; assets.srcDirs = ['../web'] } }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig ks ? signingConfigs.upload : signingConfigs.debug
+        }
+    }
+    androidResources { noCompress += ['ogg', 'bin', 'glb', 'webp', 'woff2'] }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.annotation:annotation:1.9.1'
+}
