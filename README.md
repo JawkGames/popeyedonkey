@@ -1,3 +1,3 @@
-# Popeye Donkey: Harbor Heist
+# Popeye Donkey
 
-Original 3D harbor platformer by JawkGames. The production game is being assembled: 30 stages, six worlds, six boss encounters, touch/keyboard control, local progress and separate native advertisement units. This initialization commit is not a game release.
+The game is in `web/`. See [OYUN.md](OYUN.md) for the actual design, four board types, progression and advertising rules. The existing source and Android workflow are unchanged.
