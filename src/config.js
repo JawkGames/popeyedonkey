@@ -1,5 +1,5 @@
 // Single place for version, package, ads and game rules (the Android build reads this file too).
-export const SURUM = "v0.1";
+export const SURUM = "v0.2";
 export const PAKET = "com.jawk.popeyedonkey";
 export const ADS = {
   app: "ca-app-pub-7983529419004158~1917127290",

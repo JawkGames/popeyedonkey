@@ -34,11 +34,13 @@ function ladder(x, y0, y1, broken, col) {
   if (!broken) seg(y0, y1); else { const h = y1 - y0; seg(y0, y0 + h * 0.42); seg(y0 + h * 0.72, y1); }
   return out;
 }
-function pierGeo(c) {
-  const out = [], r = random(7), add = (g, col, o = {}) => out.push(paintGeo(g, col, { rough: 0.85, ...o }));
-  for (let i = 0; i < 26; i++) add(block(0.68, 0.18, 7, 0.04).translate(-9 + i * 0.72, -0.12, -1.6), i % 3 ? c : "#9a6a40", { shade: () => 0.85 + r() * 0.15 });
-  for (const x of [-8.6, -4.3, 0, 4.3, 8.6]) for (const z of [1.6, -1.6, -4.8]) add(cyl(0.22, 0.24, 4.2, 10).translate(x, -2.3, z), "#5a3d26", { ao: 0.7 });
-  for (const x of [-8.2, 8.2]) { add(cyl(0.18, 0.22, 0.5, 12).translate(x, 0.2, 1.4), "#2d3238", { metal: 0.7, rough: 0.4 }); add(cyl(0.26, 0.26, 0.08, 12).translate(x, 0.47, 1.4), "#2d3238", { metal: 0.7, rough: 0.4 }); }
+// The pier under the bottom floor; x1 ends it where the board has open sea (crane).
+function pierGeo(c, x0 = -9, x1 = 9) {
+  const out = [], r = random(7), add = (g, col, o = {}) => out.push(paintGeo(g, col, { rough: 0.85, ...o })), n = Math.round((x1 - x0) / 0.72);
+  for (let i = 0; i < n; i++) add(block(0.68, 0.18, 7, 0.04).translate(x0 + 0.36 + i * 0.72, -0.12, -1.6), i % 3 ? c : "#9a6a40", { shade: () => 0.85 + r() * 0.15 });
+  const posts = Math.max(2, Math.round((x1 - x0) / 4.3) + 1);
+  for (let i = 0; i < posts; i++) for (const z of [1.6, -1.6, -4.8]) add(cyl(0.22, 0.24, 4.2, 10).translate(x0 + 0.4 + ((x1 - x0 - 0.8) * i) / (posts - 1), -2.3, z), "#5a3d26", { ao: 0.7 });
+  for (const x of [x0 + 0.8, x1 - 0.8]) { add(cyl(0.18, 0.22, 0.5, 12).translate(x, 0.2, 1.4), "#2d3238", { metal: 0.7, rough: 0.4 }); add(cyl(0.26, 0.26, 0.08, 12).translate(x, 0.47, 1.4), "#2d3238", { metal: 0.7, rough: 0.4 }); }
   return merge(out);
 }
 // The shipyard behind: a big hull on the slipway, a gantry crane each side, sheds.
@@ -71,7 +73,7 @@ export class Board {
     // side columns of the frame, behind everything
     const top = W.B.top + 1.2; for (const x of [-7.35, 7.35]) { parts.push(paintGeo(block(0.34, top + 0.5, 0.34).translate(x, top / 2 - 0.25, -0.75), S.frame, { metal: 0.5, rough: 0.5 })); for (let y = 1.7; y < top; y += 3.4) parts.push(paintGeo(block(0.12, 3.6, 0.12).rotateZ(0.5 * Math.sign(x)).translate(x - Math.sign(x) * 0.6, y, -0.75), S.frame, { metal: 0.5, ao: 0.7 })); }
     this.add(new T.Mesh(merge(parts), mat), true);
-    this.add(new T.Mesh(pierGeo(S.deck), mat), true);
+    const f0 = W.floors[W.B.start.f]; this.add(new T.Mesh(W.B.sea != null ? pierGeo(S.deck, -9, f0.x1 + 0.1) : pierGeo(S.deck), mat), true);
     this.add(new T.Mesh(yardGeo(k), clay({ env: 0.6, rim: 0.5 })), false);
     // belts: frame + rubber + rollers; moving marks are instances
     const belts = W.floors.filter((f) => f.kind === "belt");

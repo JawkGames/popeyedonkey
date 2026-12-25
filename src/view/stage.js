@@ -20,7 +20,7 @@ const FEET = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.S
 FEET.renderOrder = 1;
 // How much of the screen the board may use: the score bar on top, the thumbs at the bottom (portrait) or the sides (landscape).
 const SAFE = { top: 0.1, bottom: 0.24, side: 0 };
-const cam = { x: 0, y: 10, d: 50, shake: 0, mode: "play", aim: new T.Vector3() };
+export const cam = { x: 0, y: 10, d: 50, shake: 0, mode: "play", aim: new T.Vector3(), pose: null }; // pose: a fixed camera for ?shot pictures (mode "free")
 export class Stage {
   constructor(round, index, carry = {}, menu = false) {
     clearFx(); this.menu = menu; this.t = 0;
@@ -50,6 +50,7 @@ export class Stage {
     const band = 1 - SAFE.top - (wide ? 0.04 : SAFE.bottom), sideCut = wide ? 0.3 : 0.02, needW = WIDTH * 2 + 1.6, needH = top - bot;
     let d = max(needW / 2 / (tv * A * (1 - sideCut)), needH / (2 * tv * band));
     let y = (top + bot) / 2, x = 0;
+    if (cam.mode === "free") { const p = cam.pose; camera.position.set(p.x, p.y, p.d); camera.lookAt(p.lx, p.ly, 0); camera.updateMatrixWorld(); sun.position.set(-9, p.y + 22, 16); sun.target.position.set(0, p.ly - 2, 0); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); return; }
     if (cam.mode === "menu") { d *= 0.62; y = this.W.hero.y + 1.6; x = 0; }
     // the visible band sits under the score bar: move the aim down by the uneven margins
     const vis = 2 * tv * d, shift = ((wide ? 0.04 : SAFE.bottom) - SAFE.top) * vis * 0.5; y -= shift * (cam.mode === "menu" ? 0.6 : 1);

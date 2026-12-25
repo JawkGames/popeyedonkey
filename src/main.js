@@ -8,7 +8,8 @@ import { SAVE, persist } from "./save.js";
 import { setLang, deviceLang } from "./lang/index.js";
 import { display } from "./ui/ui.js";
 import { input } from "./input.js";
-import { prewarm } from "./view/stage.js";
+import { prewarm, cam, popeye } from "./view/stage.js";
+import { renderer, camera, scene } from "./view/core.js";
 import { G, handlers, frame, toMenu, back, play } from "./game.js";
 
 let goal = 0.08, seen = 0, done = null;
@@ -28,5 +29,5 @@ async function start() {
 }
 window.onBack = () => back();
 document.addEventListener("visibilitychange", () => { if (document.hidden) { handlers.pause(); persist(); } });
-if (SHOT) Object.assign(window, { PD: { G, handlers, frame, play, SAVE, input, sound } });
+if (SHOT) Object.assign(window, { PD: { G, handlers, frame, play, SAVE, input, sound, V: { cam, hero3d: () => popeye, renderer, camera, scene } } });
 start().catch((e) => { console.error(e); const l = $("load"); if (l) l.insertAdjacentHTML("beforeend", `<pre style="position:absolute;inset:auto 0 0;color:#fff;font:12px monospace;white-space:pre-wrap">${e.message}</pre>`); });
