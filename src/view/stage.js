@@ -24,7 +24,7 @@ const cam = { x: 0, y: 10, d: 50, shake: 0, mode: "play", aim: new T.Vector3() }
 export class Stage {
   constructor(round, index, carry = {}, menu = false) {
     clearFx(); this.menu = menu; this.t = 0;
-    const W = (this.W = new World(round, index, carry)); this.th = THEMES[LOOK[W.kind]]; sky.use(this.th, 11);
+    const W = (this.W = new World(round, index, carry)); this.th = { ...THEMES[LOOK[W.kind]], ring: 0.12 }; sky.use(this.th, 11);
     this.board = new Board(W); this.actors = new Actors(W);
     popeye ||= new Toon("popeye"); if (!popeye.root.parent) scene.add(popeye.root, FEET); popeye.root.visible = true;
     this.seaY = W.B.sea ?? -2.6; this.top = W.B.top + 2.6; cam.mode = menu ? "menu" : "play"; this.follow(0, true);

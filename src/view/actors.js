@@ -41,7 +41,7 @@ export class Actors {
     }
     for (const c of W.crates) { const m = this.mesh(c, () => new T.Mesh((crateShape ||= crateGeo()), clay())); m.castShadow = true; m.position.set(c.x, c.y + 0.31, 0.12); m.rotation.z = c.spin || 0; }
     for (const a of W.anchors) { const m = this.mesh(a, () => { const g = model("anchor"); g.scale.setScalar(0.55); return g; }); m.position.set(a.x, a.y, 0.25); m.rotation.z = a.drop ? a.t * 3 : sin(a.t * 11) * 0.3; }
-    for (const [m, i] of this.map) if (m.userData.seen !== t) { this.group.remove(m); this.map.delete(i); }
+    for (const [k, m] of this.map) if (m.userData.seen !== t) { this.group.remove(m); this.map.delete(k); }
     for (const [m, c] of this.cans) { m.visible = !c.taken; m.rotation.y = t * 1.6; m.position.y = c.y + sin(t * 3 + c.x) * 0.08; }
     for (const [m, i] of this.items) { m.visible = !i.taken; m.rotation.y = sin(t * 1.3 + i.x) * 0.6; }
     // hearts above the couple when the board is won

@@ -95,7 +95,7 @@ export const display = {
     if (was.s !== W.score) { H.score.textContent = num((was.s = W.score)); }
     const hi = Math.max(SAVE.best, W.score); if (was.hi !== hi) H.hi.textContent = num((was.hi = hi));
     if (was.b !== W.bonus) { H.bonus.textContent = String((was.b = W.bonus)).padStart(4, "0"); H.bonus.classList.toggle("low", W.bonus <= 1000); }
-    const lv = Math.max(0, W.lives - 1); if (was.l !== lv) { H.lives.innerHTML = Array.from({ length: Math.min(lv, 6) }, () => '<i class="life"></i>').join(""); was.l = lv; }
+    const lv = Math.max(0, W.lives - 1); if (was.l !== lv) { H.lives.innerHTML = Array.from({ length: Math.min(lv, 6) }, () => I.heart(true)).join(""); was.l = lv; }
     const g = W.hero.spinach > 0 ? Math.round((W.hero.spinach / 9) * 60) / 60 : 0; if (was.g !== g) { H.power.hidden = !g; H.power.firstElementChild.style.transform = `scaleX(${(was.g = g)})`; }
   },
   note(big, small = "") { H.note.className = ""; void H.note.offsetWidth; H.note.innerHTML = big + (small ? `<small>${small}</small>` : ""); H.note.className = "on"; },
