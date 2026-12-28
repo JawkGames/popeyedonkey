@@ -9,6 +9,7 @@ android {
     namespace 'com.jawk.popeyedonkey'
     compileSdk 36
     defaultConfig {
+        ndk { debugSymbolLevel 'FULL' }
         applicationId((cfg =~ /PAKET = "([\w.]+)"/)[0][1]) // fixed in Play Console: never change
         minSdk 26
         targetSdk 36
